@@ -1,0 +1,90 @@
+# E04: Graduated Study & SRS Loop — agreed stories in build order.
+# Table order is build order. `id` is permanent, never reused.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Pure graduated mastery state machine, ts-fsrs v6 wrapper & burst queue composer"
+description = "Installs ts-fsrs v6 (requires Node 24) and builds pure domain modules src/domain/srs.ts and src/domain/mastery.ts enforcing INV-4 graduated mastery, OQ-3 active-recall grading (assumed deterministic defaults), distractor selection, and backlog-capped burst queue composition."
+verify = "Vitest runs in plain Node 24 verifying INV-4 stage gates (>= 24h SRS review + recall pass before mastered), struggled/lapse transitions, Levenshtein distance-1 typo/hint grading, deterministic 4-option distractors, backlog-capped burst mixing with tier-01 fallback, zero DOM/React/Dexie imports, and typed errors on invalid ratings/timestamps."
+covers = ["E04-REQ-01", "E04-REQ-02", "E04-REQ-03", "E04-REQ-04", "E04-REQ-05", "E04-REQ-06", "E04-REQ-07", "E04-REQ-08", "E04-REQ-09", "E04-REQ-10", "E04-REQ-11", "E04-REQ-12"]
+okrs = ["OKR-2", "OKR-3", "OKR-5"]
+invariants = ["INV-1", "INV-2", "INV-4"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-graduated-study-srs/epic-graduated-study-srs.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-domain-types-storage-adapter.md",
+  "src/domain/types.ts",
+  "src/domain/date.ts",
+  "package.json",
+]
+after = ["1.2"]
+hitl = false
+risk = "high"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-graduated-study-srs/epic-graduated-study-srs.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-5, AD-6, Consistency conventions, Stack (Node 24 + ts-fsrs v6)",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-domain-types-storage-adapter.md, section Requirements",
+]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Keyboard-first #/study burst UI & IndexedDB persistence"
+description = "Replaces the #/study placeholder in src/App.tsx with src/features/study/ wired to useKeyBindings, LexiconLoader, StorageAdapter, and S1 domain engines so learners run keyboard-only bursts (teach card, recognition MC, active recall with typo/hint feedback, FSRS 1-4 rating) and persist StudySession, WordProgress, and append-only ReviewEvent rows."
+verify = "React Testing Library tests with fake-indexeddb and mocked LexiconLoader complete a full keyboard-only burst (teach -> recognition -> recall -> due srs_review -> summary), verify persisted IndexedDB rows including intervalDays/responseMs/durationMs, inline Retry on StorageAdapter failure, and zero localStorage usage."
+covers = ["E04-REQ-13", "E04-REQ-14", "E04-REQ-15", "E04-REQ-16", "E04-REQ-17", "E04-REQ-18", "E04-REQ-19", "E04-REQ-20"]
+okrs = ["OKR-2", "OKR-3", "OKR-5"]
+invariants = ["INV-1", "INV-2", "INV-4", "INV-5"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-graduated-study-srs/epic-graduated-study-srs.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-graduated-study-srs/tickets/story-srs-mastery-burst-queue.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-app-shell-routing-ci.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-domain-types-storage-adapter.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-sharded-lexicon-pipeline/tickets/story-lexicon-loader-schema-cache.md",
+  "src/storage/adapter.ts",
+  "src/lexicon/loader.ts",
+  "src/shared/useKeyBindings.ts",
+  "src/App.tsx",
+]
+after = [1, "1.1", "1.2", "2.3"]
+hitl = false
+risk = "medium"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-graduated-study-srs/epic-graduated-study-srs.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-1, AD-2, AD-3, AD-5, AD-6, AD-8",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-graduated-study-srs/tickets/story-srs-mastery-burst-queue.md, section Requirements",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-app-shell-routing-ci.md, section Requirements",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-domain-types-storage-adapter.md, section Requirements",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-sharded-lexicon-pipeline/tickets/story-lexicon-loader-schema-cache.md, section Requirements",
+]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Burst reload recovery, Esc exit guard, backlog cap UX & missing-shard fallbacks"
+description = "Hardens #/study with graceful missing/invalid shard recovery, multi-shard due-review lazy loading, frontier rollover and all-caught-up states, reload Resume/Start Fresh recovery, an Esc mid-burst exit guard, and overdue-backlog burnout banners."
+verify = "Tests verify HTTP 404/invalid shard renders Retry/Placement/Home with zero empty StudySession rows, due reviews load earlier shards lazily with partial fault isolation, tier rollover reaches All caught up cleanly, reload restores or abandons active sessions without losing history, Esc confirms before exiting, and backlog > 100 shows a non-blocking burnout warning."
+covers = ["E04-REQ-21", "E04-REQ-22", "E04-REQ-23", "E04-REQ-24", "E04-REQ-25", "E04-REQ-26"]
+okrs = ["OKR-2", "OKR-3", "OKR-5"]
+invariants = ["INV-1", "INV-2", "INV-4", "INV-5"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-graduated-study-srs/epic-graduated-study-srs.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-graduated-study-srs/tickets/story-study-burst-ui-persistence.md",
+  "src/storage/adapter.ts",
+  "src/lexicon/loader.ts",
+  "src/shared/useKeyBindings.ts",
+]
+after = [2]
+hitl = false
+risk = "medium"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-graduated-study-srs/epic-graduated-study-srs.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-2, AD-3, AD-5, AD-6, AD-8",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-graduated-study-srs/tickets/story-study-burst-ui-persistence.md, section Requirements",
+]
+refine = true

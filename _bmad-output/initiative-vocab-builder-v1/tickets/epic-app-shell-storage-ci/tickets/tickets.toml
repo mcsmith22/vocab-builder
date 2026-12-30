@@ -1,0 +1,72 @@
+# E01: App Shell, Storage & CI Pipeline — agreed stories in build order.
+# Table order is build order. `id` is permanent, never reused.
+
+[[entry]]
+id = 1
+type = "story"
+title = "App shell, hash routing, keyboard hook & Node 24 CI"
+description = "Scaffolds the Vite + React + TypeScript app configured for /vocab-builder/ with hash routing, centralized useKeyBindings hook, cold-load timing mark, and Node 24 PR CI plus Pages deploy workflows."
+verify = "CI passes lint, typecheck, Vitest, and Vite build on Node 24; opening the built app navigates #/, #/place, #/study, #/profile, #/bank via keyboard only with zero 404 assets or runtime backend calls."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-07", "E01-REQ-08", "E01-REQ-09"]
+okrs = ["OKR-2"]
+invariants = ["INV-2", "INV-5"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/epic-app-shell-storage-ci.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+  "AGENTS.md",
+  ".github/workflows/deploy.yml",
+]
+after = []
+hitl = false
+risk = "medium"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/epic-app-shell-storage-ci.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-1, AD-8, Stack (Node 24)",
+  "context — AGENTS.md, branching/PR CI policy and /vocab-builder/ base path",
+  "workflow — .github/workflows/deploy.yml",
+]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Canonical domain types & Dexie StorageAdapter"
+description = "Defines framework-free domain contracts (including canonical ReviewEvent) and implements an async Dexie v4 StorageAdapter behind a replaceable interface with fake-indexeddb unit tests."
+verify = "Vitest runs in Node with fake-indexeddb and verifies CRUD persistence across re-opened connections, append-only ReviewEvent queries, typed error envelopes, and zero localStorage or Dexie leakage outside src/storage/."
+covers = ["E01-REQ-10", "E01-REQ-11", "E01-REQ-12", "E01-REQ-13", "E01-REQ-14", "E01-REQ-15"]
+okrs = ["OKR-5"]
+invariants = ["INV-1"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/epic-app-shell-storage-ci.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+]
+after = [1]
+hitl = false
+risk = "high"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/epic-app-shell-storage-ci.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-2, AD-5, Consistency conventions, Contract index",
+]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Validated JSON BackupBundle export and import"
+description = "Adds Zod-validated non-destructive BackupBundle JSON export and atomic import in StorageAdapter with minimal keyboard-accessible export/import controls and inline validation feedback in the app shell."
+verify = "Synthetic records export to versioned JSON, survive clear + re-import field-for-field, and invalid/malformed JSON imports return typed errors in the UI while leaving existing IndexedDB records untouched."
+covers = ["E01-REQ-16", "E01-REQ-17", "E01-REQ-18", "E01-REQ-19", "E01-REQ-20"]
+okrs = ["OKR-5"]
+invariants = ["INV-1", "INV-6"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/epic-app-shell-storage-ci.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+]
+after = [1, 2]
+hitl = false
+risk = "high"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/epic-app-shell-storage-ci.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-2, AD-5, Contract index",
+]
+refine = true
