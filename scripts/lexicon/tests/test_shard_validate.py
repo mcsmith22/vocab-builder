@@ -358,8 +358,17 @@ class TestShardAndValidate(unittest.TestCase):
     def test_attribution_matches_checked_in_file_and_wordnet_flag(self) -> None:
         checked_in = Path(__file__).resolve().parents[3] / "public" / "lexicon" / "ATTRIBUTION.md"
         self.assertTrue(checked_in.is_file(), f"Missing {checked_in}")
+        manifest_path = checked_in.parent / "manifest.json"
+        lex_ver = (
+            json.loads(manifest_path.read_text(encoding="utf-8"))["lexiconVersion"]
+            if manifest_path.is_file()
+            else None
+        )
         content = checked_in.read_text(encoding="utf-8")
-        self.assertEqual(content, render_attribution_markdown(wordnet_enabled=False))
+        self.assertEqual(
+            content,
+            render_attribution_markdown(wordnet_enabled=False, lexicon_version=lex_ver),
+        )
         self.assertIn("CC BY-SA 4.0", content)
         self.assertIn("Kaikki", content)
         self.assertIn("wordfreq", content)
