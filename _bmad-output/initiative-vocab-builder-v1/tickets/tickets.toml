@@ -1,0 +1,57 @@
+# Vocab Builder v1 — child epics in PRD build order.
+# Table order is build order. `id` is permanent, never reused.
+
+[[epic]]
+id = 1
+slug = "epic-app-shell-storage-ci"
+title = "App Shell, Storage & CI Pipeline"
+description = "A clean PR passes CI, deploys static files to /vocab-builder/ via main, and round-trips learner records through IndexedDB JSON backup/import behind a decoupled StorageAdapter."
+covers = ["CAP-1"]
+okrs = ["OKR-2", "OKR-5"]
+
+[[epic]]
+id = 2
+slug = "epic-sharded-lexicon-pipeline"
+title = "Sharded Lexicon Pipeline"
+description = "A reproducible build pipeline outputs a versioned LexiconManifest and lazy-loaded ~5k-lemma static JSON shards covering ~60k-75k deduplicated English lemmas with CI quality validation."
+covers = ["CAP-2"]
+okrs = ["OKR-1", "OKR-2", "OKR-4"]
+
+[[epic]]
+id = 3
+slug = "epic-adaptive-placement-quiz"
+title = "Adaptive Placement Quiz"
+description = "A keyboard-first adaptive baseline quiz probes stratified frequency bands, displays an honest estimated lemma range and confidence curve, and seeds known_baseline versus the starting frontier."
+covers = ["CAP-3"]
+okrs = ["OKR-1"]
+after = [
+  { epic = 1, needs = "StorageAdapter over IndexedDB" },
+  { epic = 2, needs = "LexiconManifest and probe shard" },
+]
+
+[[epic]]
+id = 4
+slug = "epic-graduated-study-srs"
+title = "Graduated Study & SRS Loop"
+description = "Keyboard-first 2-5 minute bursts mix due reviews and frontier new words, graduating words through teach card, recognition, active recall, and spaced-repetition review before mastered."
+covers = ["CAP-4"]
+okrs = ["OKR-2", "OKR-3", "OKR-5"]
+after = [
+  { epic = 1, needs = "StorageAdapter over IndexedDB" },
+  { epic = 2, needs = "lazy-loaded static JSON lexicon shards" },
+  { epic = 3, needs = "seeded frontier (fallback default tier allowed during dev)" },
+]
+
+[[epic]]
+id = 5
+slug = "epic-learner-profile-word-bank"
+title = "Learner Profile & Word Bank"
+description = "The profile dashboard surfaces estimated lemma range, tier bars, retention/weak bands, domain/register and root/affix breakdowns, plus a searchable, filterable, resettable word bank."
+covers = ["CAP-5"]
+okrs = ["OKR-3", "OKR-5"]
+after = [
+  { epic = 1, needs = "StorageAdapter over IndexedDB" },
+  { epic = 2, needs = "tier, domain/register, and root/affix metadata" },
+  { epic = 3, needs = "PlacementRun records" },
+  { epic = 4, needs = "WordProgress and ReviewEvent records" },
+]

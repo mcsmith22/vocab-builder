@@ -1,0 +1,72 @@
+# E02: Sharded Lexicon Pipeline — agreed stories in build order.
+# Table order is build order. `id` is permanent, never reused.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Reproducible Python lexicon ETL & root/affix matcher"
+description = "Builds the offline Python 3.11+ ETL pipeline in scripts/lexicon/ combining wordfreq (Zipf scale) and Kaikki/Wiktionary JSONL (optional WordNet cross-check) with bloat filtering, canonical <normalized_lemma>__<pos> IDs, INV-7 quality gates, and deterministic ~250 Greek/Latin root/affix matching."
+verify = "Running the ETL against a pinned sample Kaikki/wordfreq fixture produces deterministic byte-identical normalized lexemes, excludes proper nouns/abbreviations/inflections/stub definitions with per-reason counts, deduplicates canonical IDs, and leaves unmatched etymologies as roots: []."
+covers = ["E02-REQ-01", "E02-REQ-02", "E02-REQ-03", "E02-REQ-04", "E02-REQ-05", "E02-REQ-06", "E02-REQ-07", "E02-REQ-08"]
+okrs = ["OKR-4"]
+invariants = ["INV-7"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-sharded-lexicon-pipeline/epic-sharded-lexicon-pipeline.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+]
+after = []
+hitl = false
+risk = "high"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-sharded-lexicon-pipeline/epic-sharded-lexicon-pipeline.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-3, AD-4, AD-8",
+]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Static tier shards, manifest, placement probes & CI validator"
+description = "Packages ranked lexemes into append-only static JSON shards (public/lexicon/shards/tier-01.json .. tier-15.json, ~5k/shard, ≤ ~450 KB gz target), compact manifest.json (< 20 KB gz), ~300 stratified placement-probes.json, ATTRIBUTION.md, and a CI-ready validator enforcing INV-7, INV-8, and OKR-4."
+verify = "The validator passes published public/lexicon/ output (≥ 50k floor, shard/manifest gzipped budgets, hashes, ~300 valid probes, ATTRIBUTION.md), emits a reproducible per-tier random sample for bloat inspection, and exits non-zero on mutated failing fixtures."
+covers = ["E02-REQ-09", "E02-REQ-10", "E02-REQ-11", "E02-REQ-12", "E02-REQ-13", "E02-REQ-14", "E02-REQ-15"]
+okrs = ["OKR-1", "OKR-2", "OKR-4"]
+invariants = ["INV-2", "INV-7", "INV-8"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-sharded-lexicon-pipeline/epic-sharded-lexicon-pipeline.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+]
+after = [1]
+hitl = false
+risk = "high"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-sharded-lexicon-pipeline/epic-sharded-lexicon-pipeline.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-3, AD-4, AD-7, Contract index",
+]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Runtime LexiconLoader, Zod manifest schema & shard cache"
+description = "Implements Zod validation schemas (src/lexicon/schema.ts) and the async LexiconLoader (src/lexicon/loader.ts) with /vocab-builder/ subpath lazy loading, in-memory shard caching, concurrent fetch dedupe, placement-probe loading, and typed error envelopes backed by Vitest tests."
+verify = "Vitest unit tests (mocked fetch) confirm subpath URL resolution, single-shard lazy fetch, cache hit and in-flight dedupe, placement-probe caching, and { ok: false, error } without caching or localStorage on HTTP or Zod validation failures."
+covers = ["E02-REQ-16", "E02-REQ-17", "E02-REQ-18", "E02-REQ-19", "E02-REQ-20", "E02-REQ-21"]
+okrs = ["OKR-1", "OKR-2"]
+invariants = ["INV-2", "INV-7"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-sharded-lexicon-pipeline/epic-sharded-lexicon-pipeline.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-app-shell-routing-ci.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-domain-types-storage-adapter.md",
+]
+after = [2, "1.1", "1.2"]
+hitl = false
+risk = "medium"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-sharded-lexicon-pipeline/epic-sharded-lexicon-pipeline.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-1, AD-3, AD-7, Consistency conventions, Contract index",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-app-shell-routing-ci.md, section Requirements",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-domain-types-storage-adapter.md, section Requirements",
+]
+refine = true
