@@ -2,7 +2,7 @@
 
 This application's static English lexicon (`public/lexicon/`) is built offline from open lexical datasets. Zero runtime dictionary API calls are made.
 
-- **Lexicon version:** `1.0.0+6859bfb21aae`
+- **Lexicon version:** `1.0.0+94d3cda3a47d`
 
 ## Sources & Licenses
 
