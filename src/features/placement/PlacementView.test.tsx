@@ -860,7 +860,7 @@ describe('PlacementView resume, retake, fallback & exit guard (E03-REQ-18..E03-R
         screen.getByRole('heading', { level: 2, name: /Resume Placement Quiz\?/i }),
       ).toBeInTheDocument();
     });
-    expect(screen.getByText(/3/i)).toBeInTheDocument();
+    expect(screen.getByText('3', { selector: 'strong' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /Resume Placement Quiz\?/i })).toHaveFocus();
 
     // Resume via keyboard Enter.

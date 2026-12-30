@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 
 export interface KeyBinding {
   readonly key: string;
@@ -38,7 +38,7 @@ function matchesKey(eventKey: string, bindingKey: string): boolean {
 export function useKeyBindings(bindings: readonly KeyBinding[]): void {
   const bindingsRef = useRef<readonly KeyBinding[]>(bindings);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     bindingsRef.current = bindings;
   }, [bindings]);
 
