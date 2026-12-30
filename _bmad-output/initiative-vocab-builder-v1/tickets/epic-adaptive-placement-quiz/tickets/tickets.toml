@@ -1,0 +1,82 @@
+# E03: Adaptive Placement Quiz — agreed stories in build order.
+# Table order is build order. `id` is permanent, never reused.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Pure adaptive placement engine & Brysbaert range estimator"
+description = "Implements the framework-free deterministic 1PL IRT / Elo-style placement engine in src/domain/placement.ts over stratified placement probes with Know/Unsure/Don't know weighting, multiple-choice sanity checks against over-skip inflation, stopping rule (high confidence or 40 items), honest Brysbaert et al. (2016) estimated ranges, and baseline seeding drafts."
+verify = "Vitest runs in plain Node against synthetic learner curves (novice, mid, advanced, random, over-skipper) verifying deterministic probe selection, over-skip penalty, stopping within 40 items, honest estimated lemma/percentile ranges with Brysbaert note, zero DOM/React/Dexie imports, and typed errors on invalid probe pools."
+covers = ["E03-REQ-01", "E03-REQ-02", "E03-REQ-03", "E03-REQ-04", "E03-REQ-05", "E03-REQ-06", "E03-REQ-07", "E03-REQ-08", "E03-REQ-09", "E03-REQ-10"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-3"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-adaptive-placement-quiz/epic-adaptive-placement-quiz.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-domain-types-storage-adapter.md",
+  "src/domain/types.ts",
+]
+after = ["1.2"]
+hitl = false
+risk = "high"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-adaptive-placement-quiz/epic-adaptive-placement-quiz.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-5, AD-7, Consistency conventions, Contract index",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-domain-types-storage-adapter.md, section Requirements",
+]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Keyboard-first #/place quiz flow, persistence & honest results"
+description = "Wires src/features/placement/ into App.tsx #/place using LexiconLoader, useKeyBindings, the placement engine, and StorageAdapter so learners complete baseline placement keyboard-only, answer multiple-choice sanity checks, persist PlacementRun, append-only ReviewEvent rows, and known_baseline WordProgress rows, and see honest range/confidence results."
+verify = "React Testing Library tests with fake-indexeddb and mocked LexiconLoader drive a full keyboard-only placement run (Know/Unsure/Don't know + 4-option sanity check) through to honest range/band-confidence results, verifying persisted IndexedDB rows, OKR-1 durationMs/over-skip summary, inline error recovery on write failure, and zero localStorage usage."
+covers = ["E03-REQ-11", "E03-REQ-12", "E03-REQ-13", "E03-REQ-14", "E03-REQ-15", "E03-REQ-16", "E03-REQ-17"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-5"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-adaptive-placement-quiz/epic-adaptive-placement-quiz.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-app-shell-routing-ci.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-domain-types-storage-adapter.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-sharded-lexicon-pipeline/tickets/story-lexicon-loader-schema-cache.md",
+  "src/storage/adapter.ts",
+  "src/shared/useKeyBindings.ts",
+  "src/App.tsx",
+]
+after = [1, "1.1", "1.2", "2.3"]
+hitl = false
+risk = "medium"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-adaptive-placement-quiz/epic-adaptive-placement-quiz.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-1, AD-2, AD-3, AD-5, AD-7, AD-8",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-app-shell-routing-ci.md, section Requirements",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-app-shell-storage-ci/tickets/story-domain-types-storage-adapter.md, section Requirements",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-sharded-lexicon-pipeline/tickets/story-lexicon-loader-schema-cache.md, section Requirements",
+]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Placement resume/restart, non-destructive retake & missing-probes fallback"
+description = "Adds per-answer in_progress checkpointing with reload Resume/Start Over recovery, non-destructive retake preserving history and non-baseline WordProgress stages while showing the OKR-1 repeat-calibration delta, graceful fallback with Retry when placement-probes.json is unavailable, and an Esc mid-run exit guard with deterministic focus management."
+verify = "Tests verify reloading mid-run restores answered probes or abandons cleanly on Start Over, retaking preserves prior runs/events and non-baseline study stages while showing midpoint percentage delta, HTTP 404 or invalid probe JSON renders Retry/Home/Study fallback with zero empty PlacementRun rows, and Esc prompts confirm/cancel before leaving an active run."
+covers = ["E03-REQ-18", "E03-REQ-19", "E03-REQ-20", "E03-REQ-21", "E03-REQ-22", "E03-REQ-23"]
+okrs = ["OKR-1"]
+invariants = ["INV-1", "INV-2", "INV-5"]
+context = [
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-adaptive-placement-quiz/epic-adaptive-placement-quiz.md",
+  "_bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md",
+  "_bmad-output/initiative-vocab-builder-v1/tickets/epic-adaptive-placement-quiz/tickets/story-placement-quiz-flow-persistence.md",
+]
+after = [2]
+hitl = false
+risk = "medium"
+references = [
+  "parent — _bmad-output/initiative-vocab-builder-v1/tickets/epic-adaptive-placement-quiz/epic-adaptive-placement-quiz.md, section Requirements",
+  "architecture — _bmad-output/initiative-vocab-builder-v1/arch-spine-vocab-builder-v1/arch-spine-vocab-builder-v1.md, sections AD-2, AD-5, AD-7, AD-8",
+  "dependency — _bmad-output/initiative-vocab-builder-v1/tickets/epic-adaptive-placement-quiz/tickets/story-placement-quiz-flow-persistence.md, section Requirements",
+]
+refine = true

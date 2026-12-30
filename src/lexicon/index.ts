@@ -1,0 +1,48 @@
+export {
+  DOMAIN_POS_VALUES,
+  LexemeSchema,
+  LexiconCoverageSchema,
+  LexiconManifestSchema,
+  LexiconShardRefSchema,
+  PartOfSpeechSchema,
+  PlacementProbeSchema,
+  PlacementProbesSchema,
+  RAW_POS_VALUES,
+  RawLexiconManifestSchema,
+  RawLexiconShardSchema,
+  RawPartOfSpeechSchema,
+  RawShardLexemeSchema,
+  RawShardSchema,
+  TierSchema,
+  TierStatusSchema,
+  formatTierId,
+  isSafeRelativeLexiconPath,
+  isValidShardId,
+  parseTierNumber,
+  toDomainLexeme,
+  toDomainManifest,
+  toDomainPartOfSpeech,
+  toDomainShard,
+} from './schema';
+export type {
+  LexiconCoverage,
+  PlacementProbe,
+  PlacementProbes,
+  RawLexiconManifest,
+  RawLexiconShard,
+  RawPartOfSpeech,
+  RawShard,
+  RawShardLexeme,
+} from './schema';
+export {
+  LexiconLoader,
+  createLexiconLoader,
+  joinLexiconUrl,
+  resolveDefaultLexiconBaseUrl,
+} from './loader';
+export type {
+  LexiconError,
+  LexiconErrorCode,
+  LexiconLoaderOptions,
+  LexiconResult,
+} from './loader';
