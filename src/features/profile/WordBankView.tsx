@@ -9,6 +9,7 @@ import type {
   WordProgress,
 } from '../../domain/types.ts';
 import { LexiconLoader, createLexiconLoader } from '../../lexicon/index.ts';
+import { PronounceButton } from '../../shared/PronounceButton.tsx';
 import type { AppRoute } from '../../shared/routes.ts';
 import { useKeyBindings } from '../../shared/useKeyBindings.ts';
 import {
@@ -1149,6 +1150,10 @@ export function WordBankView({
               <h2 id={detailHeadingId} className="word-bank-detail-title">
                 {selectedRow.lemma}
               </h2>
+              <PronounceButton
+                word={selectedRow.lemma}
+                ipa={selectedRow.lexeme?.ipa}
+              />
               <p className="word-bank-subtitle">
                 <code>{selectedRow.lexemeId}</code>
                 {selectedRow.lexeme ? ` · ${selectedRow.lexeme.pos}` : ''}

@@ -25,6 +25,7 @@ import type {
   WordProgress,
 } from '../../domain/types.ts';
 import { createLexiconLoader, type LexiconLoader } from '../../lexicon/index.ts';
+import { PronounceButton } from '../../shared/PronounceButton.tsx';
 import type { AppRoute } from '../../shared/routes.ts';
 import { useKeyBindings, type KeyBinding } from '../../shared/useKeyBindings.ts';
 import {
@@ -1742,6 +1743,11 @@ export function StudyView({
               <h2 ref={lemmaFocusRef} tabIndex={-1} className="study-lemma">
                 {currentEntry.lexeme.lemma}
               </h2>
+              <PronounceButton
+                word={currentEntry.lexeme.lemma}
+                ipa={currentEntry.lexeme.ipa}
+                shortcutEnabled={!exitGuardOpen}
+              />
               <p className="study-pos">{formatPosLabel(currentEntry.lexeme.pos)}</p>
 
               <ul className="study-definitions">
@@ -1795,8 +1801,8 @@ export function StudyView({
                 </button>
               </div>
               <p className="study-key-hint">
-                <kbd>Enter</kbd> / <kbd>Space</kbd> continue · <kbd>k</kbd> already know ·{' '}
-                <kbd>Esc</kbd> exit
+                <kbd>Enter</kbd> / <kbd>Space</kbd> continue · <kbd>a</kbd> listen ·{' '}
+                <kbd>k</kbd> already know · <kbd>Esc</kbd> exit
               </p>
             </div>
           )}
@@ -1854,6 +1860,11 @@ export function StudyView({
                       The word is <strong>{recognitionFeedback.targetLemma}</strong>.
                     </p>
                   )}
+                  <PronounceButton
+                    word={currentEntry.lexeme.lemma}
+                    ipa={currentEntry.lexeme.ipa}
+                    shortcutEnabled={!exitGuardOpen}
+                  />
                   <div className="study-actions">
                     <button
                       type="button"
@@ -1950,6 +1961,11 @@ export function StudyView({
                         ? `Accepted with typo — ${currentEntry.lexeme.lemma}. Rating capped at Hard (2).`
                         : `Not quite — the word is ${currentEntry.lexeme.lemma}.`}
                   </p>
+                  <PronounceButton
+                    word={currentEntry.lexeme.lemma}
+                    ipa={currentEntry.lexeme.ipa}
+                    shortcutEnabled={!exitGuardOpen}
+                  />
                   {recallGrade.hintUsed && (
                     <p>
                       <span className="study-badge is-warn">

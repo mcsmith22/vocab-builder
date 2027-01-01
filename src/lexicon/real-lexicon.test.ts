@@ -33,6 +33,9 @@ describe.skipIf(!fs.existsSync(manifestPath))('published public/lexicon runtime 
       );
       const lexemes = toDomainShard(shardRaw, rawManifest.lexiconVersion);
       expect(lexemes.length).toBe(shardRef.wordCount);
+      if (shardRef.tier === 1) {
+        expect(lexemes.some((l) => typeof l.ipa === 'string' && l.ipa.length > 0)).toBe(true);
+      }
     }
   });
 });
