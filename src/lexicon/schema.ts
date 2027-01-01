@@ -501,6 +501,9 @@ export function toDomainLexeme(raw: RawShardLexeme, lexiconVersion: string): Lex
   if (firstExample !== undefined) {
     base.example = firstExample;
   }
+  if (raw.ipa !== null) {
+    base.ipa = raw.ipa;
+  }
 
   return base;
 }

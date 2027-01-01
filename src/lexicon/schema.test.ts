@@ -272,6 +272,7 @@ describe('src/lexicon/schema (E02-REQ-16, INV-7)', () => {
       tierId: 'tier-01',
       definitions: ['Having a ready insight into and understanding of things.'],
       example: 'A perspicacious critic spotted the flaw immediately.',
+      ipa: '/ˌpɜːspɪˈkeɪʃəs/',
       registers: ['formal'],
       domains: ['literature'],
       roots: ['lat-spec'],

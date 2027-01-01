@@ -43,6 +43,7 @@ export interface Lexeme {
   tierId: string;
   definitions: string[];
   example?: string;
+  ipa?: string;
   registers: string[];
   domains: string[];
   roots: string[];

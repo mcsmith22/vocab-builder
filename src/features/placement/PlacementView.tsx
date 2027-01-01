@@ -11,6 +11,7 @@ import {
 } from '../../domain/placement.ts';
 import type { PlacementRun, WordProgress } from '../../domain/types.ts';
 import { createLexiconLoader, type LexiconLoader } from '../../lexicon/index.ts';
+import { PronounceButton } from '../../shared/PronounceButton.tsx';
 import { isEditableTarget, useKeyBindings } from '../../shared/useKeyBindings.ts';
 import {
   createDexieStorageAdapter,
@@ -1154,6 +1155,10 @@ export function PlacementView({ storage, lexicon, onExit }: PlacementViewProps) 
           >
             {currentPrompt.probe.lemma}
           </h2>
+          <PronounceButton
+            word={currentPrompt.probe.lemma}
+            shortcutEnabled={!exitConfirmOpen}
+          />
 
           {currentPrompt.kind === 'self_report' ? (
             <>
@@ -1240,6 +1245,10 @@ export function PlacementView({ storage, lexicon, onExit }: PlacementViewProps) 
           >
             {pendingFeedback.word}
           </h2>
+          <PronounceButton
+            word={pendingFeedback.word}
+            shortcutEnabled={!exitConfirmOpen}
+          />
           <div
             className={
               pendingFeedback.correct
